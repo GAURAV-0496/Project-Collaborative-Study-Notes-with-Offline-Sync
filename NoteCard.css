@@ -1,0 +1,236 @@
+.note-card {
+  background-color: var(--bg-primary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-color);
+  padding: var(--spacing-lg);
+  transition: all 0.2s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.note-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-hover);
+}
+
+.note-card.owned {
+  border-left: 4px solid var(--primary-color);
+}
+
+.note-card.shared {
+  border-left: 4px solid var(--success-color);
+}
+
+.note-card.offline {
+  border-left: 4px solid var(--warning-color);
+}
+
+.note-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-md);
+}
+
+.note-title {
+  flex: 1;
+  cursor: pointer;
+}
+
+.note-title h3 {
+  color: var(--text-primary);
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  font-weight: 500;
+  margin-top: var(--spacing-xs);
+}
+
+.status-badge.owned {
+  background-color: #dbeafe;
+  color: var(--primary-color);
+}
+
+.status-badge.shared {
+  background-color: #d1fae5;
+  color: var(--success-color);
+}
+
+.status-badge.offline {
+  background-color: #fef3c7;
+  color: var(--warning-color);
+}
+
+.note-actions {
+  position: relative;
+}
+
+.btn-actions {
+  background: none;
+  border: none;
+  font-size: 1.25rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: var(--spacing-xs);
+  border-radius: var(--radius-sm);
+  transition: all 0.2s ease;
+}
+
+.btn-actions:hover {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.actions-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  min-width: 150px;
+  z-index: 100;
+  overflow: hidden;
+}
+
+.action-item {
+  display: block;
+  width: 100%;
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  font-size: 0.875rem;
+  color: var(--text-primary);
+}
+
+.action-item:hover {
+  background-color: var(--bg-tertiary);
+}
+
+.action-item.delete {
+  color: var(--danger-color);
+}
+
+.action-item.delete:hover {
+  background-color: #fef2f2;
+}
+
+.note-content {
+  margin-bottom: var(--spacing-md);
+}
+
+.note-content p {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.note-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+  margin-bottom: var(--spacing-md);
+}
+
+.tag {
+  background-color: var(--bg-tertiary);
+  color: var(--text-secondary);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.note-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.note-meta {
+  display: flex;
+  gap: var(--spacing-md);
+}
+
+.last-updated {
+  cursor: help;
+}
+
+.version-count {
+  background-color: var(--bg-tertiary);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+}
+
+.shared-indicator {
+  text-align: right;
+}
+
+.shared-count {
+  background-color: var(--bg-tertiary);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+}
+
+/* Share Modal */
+.share-input {
+  width: 100%;
+  padding: var(--spacing-sm);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  margin-bottom: var(--spacing-lg);
+}
+
+.share-input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgb(37 99 235 / 0.1);
+}
+
+@media (max-width: 768px) {
+  .note-card {
+    padding: var(--spacing-md);
+  }
+  
+  .note-header {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+  
+  .note-actions {
+    align-self: flex-end;
+  }
+  
+  .note-footer {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    align-items: flex-start;
+  }
+  
+  .shared-indicator {
+    text-align: left;
+  }
+}

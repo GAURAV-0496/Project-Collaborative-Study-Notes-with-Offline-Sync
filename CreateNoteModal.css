@@ -1,0 +1,135 @@
+.create-note-modal {
+  width: 90vw;
+  max-width: 800px;
+  max-height: 90vh;
+}
+
+.create-note-modal .modal-header {
+  padding: var(--spacing-lg) var(--spacing-xl);
+}
+
+.create-note-modal .modal-header h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.create-note-modal form {
+  padding: 0 var(--spacing-xl) var(--spacing-xl);
+}
+
+.title-input {
+  font-size: 1.125rem;
+  font-weight: 500;
+  padding: var(--spacing-md);
+}
+
+.tags-input {
+  font-size: 0.875rem;
+}
+
+.editor-container {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.editor-container .ql-toolbar {
+  border: none;
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--bg-tertiary);
+}
+
+.editor-container .ql-container {
+  border: none;
+  font-size: 0.875rem;
+  min-height: 200px;
+}
+
+.editor-container .ql-editor {
+  padding: var(--spacing-md);
+  line-height: 1.6;
+}
+
+.editor-container .ql-editor.ql-blank::before {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* Quill Editor Customization */
+.ql-toolbar.ql-snow {
+  border: none;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.ql-toolbar.ql-snow .ql-formats {
+  margin-right: var(--spacing-md);
+}
+
+.ql-toolbar.ql-snow button {
+  color: var(--text-secondary);
+}
+
+.ql-toolbar.ql-snow button:hover {
+  color: var(--text-primary);
+}
+
+.ql-toolbar.ql-snow button.ql-active {
+  color: var(--primary-color);
+}
+
+.ql-toolbar.ql-snow .ql-stroke {
+  stroke: currentColor;
+}
+
+.ql-toolbar.ql-snow .ql-fill {
+  fill: currentColor;
+}
+
+.ql-toolbar.ql-snow .ql-picker {
+  color: var(--text-secondary);
+}
+
+.ql-toolbar.ql-snow .ql-picker-options {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+}
+
+.ql-toolbar.ql-snow .ql-picker-item {
+  color: var(--text-primary);
+}
+
+.ql-toolbar.ql-snow .ql-picker-item:hover {
+  background-color: var(--bg-tertiary);
+}
+
+.ql-toolbar.ql-snow .ql-picker-item.ql-selected {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .create-note-modal {
+    width: 95vw;
+    margin: var(--spacing-sm);
+  }
+  
+  .create-note-modal .modal-header {
+    padding: var(--spacing-md);
+  }
+  
+  .create-note-modal form {
+    padding: 0 var(--spacing-md) var(--spacing-md);
+  }
+  
+  .title-input {
+    font-size: 1rem;
+    padding: var(--spacing-sm);
+  }
+  
+  .editor-container .ql-editor {
+    min-height: 150px;
+    padding: var(--spacing-sm);
+  }
+}
